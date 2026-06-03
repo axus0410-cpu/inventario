@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Inventario{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="cards">
+    <div class="card">
+        <h3>Total Productos</h3>
+        <p class="card-value">{{ total_productos }}</p>
+    </div>
+    <div class="card">
+        <h3>Stock Total</h3>
+        <p class="card-value">{{ total_stock }}</p>
+    </div>
+    <div class="card">
+        <h3>Valor del Inventario</h3>
+        <p class="card-value">${{ "%.2f"|format(total_valor) }}</p>
+    </div>
+    <div class="card card-warning">
+        <h3>Productos con Stock Bajo (&lt;10)</h3>
+        <p class="card-value">{{ productos_bajo_stock }}</p>
+    </div>
+</div>
+
+<h2>Movimientos Recientes</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Producto</th>
+            <th>Tipo</th>
+            <th>Cantidad</th>
+            <th>Fecha</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for m in movimientos %}
+        <tr>
+            <td>{{ m.id }}</td>
+            <td>{{ m.producto.nombre }}</td>
+            <td><span class="badge {% if m.tipo == 'entrada' %}badge-success{% else %}badge-danger{% endif %}">{{ m.tipo }}</span></td>
+            <td>{{ m.cantidad }}</td>
+            <td>{{ m.fecha.strftime('%Y-%m-%d %H:%M') }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No hay movimientos aún</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

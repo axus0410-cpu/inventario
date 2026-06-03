@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Movimientos - Inventario{% endblock %}
+{% block content %}
+<div class="flex-between">
+    <h1>Movimientos</h1>
+    <a href="/movimientos/nuevo" class="btn">+ Nuevo Movimiento</a>
+</div>
+
+<form method="GET" class="search-form">
+    <select name="producto_id">
+        <option value="">Todos los productos</option>
+        {% for p in productos %}
+        <option value="{{ p.id }}" {% if p.id == producto_id_sel %}selected{% endif %}>{{ p.nombre }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" class="btn">Filtrar</button>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Producto</th>
+            <th>Tipo</th>
+            <th>Cantidad</th>
+            <th>Motivo</th>
+            <th>Fecha</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for m in movimientos %}
+        <tr>
+            <td>{{ m.id }}</td>
+            <td>{{ m.producto.nombre }}</td>
+            <td><span class="badge {% if m.tipo == 'entrada' %}badge-success{% else %}badge-danger{% endif %}">{{ m.tipo }}</span></td>
+            <td>{{ m.cantidad }}</td>
+            <td>{{ m.motivo or '-' }}</td>
+            <td>{{ m.fecha.strftime('%Y-%m-%d %H:%M') }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6">No hay movimientos registrados</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

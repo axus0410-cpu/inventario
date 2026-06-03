@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{% if producto %}Editar{% else %}Nuevo{% endif %} Producto - Inventario{% endblock %}
+{% block content %}
+<h1>{% if producto %}Editar{% else %}Nuevo{% endif %} Producto</h1>
+<form method="POST" class="form">
+    <div class="form-group">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" value="{{ producto.nombre if producto else '' }}" required>
+    </div>
+    <div class="form-group">
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" name="descripcion">{{ producto.descripcion if producto else '' }}</textarea>
+    </div>
+    <div class="form-group">
+        <label for="categoria">Categoría</label>
+        <input type="text" id="categoria" name="categoria" value="{{ producto.categoria if producto else 'General' }}">
+    </div>
+    <div class="form-row">
+        <div class="form-group">
+            <label for="cantidad">Cantidad</label>
+            <input type="number" id="cantidad" name="cantidad" value="{{ producto.cantidad if producto else 0 }}" min="0">
+        </div>
+        <div class="form-group">
+            <label for="precio">Precio</label>
+            <input type="number" step="0.01" id="precio" name="precio" value="{{ producto.precio if producto else 0.0 }}" min="0">
+        </div>
+    </div>
+    <div class="form-actions">
+        <button type="submit" class="btn">Guardar</button>
+        <a href="/productos" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

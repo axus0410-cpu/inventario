@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Productos - Inventario{% endblock %}
+{% block content %}
+<div class="flex-between">
+    <h1>Productos</h1>
+    <a href="/productos/nuevo" class="btn">+ Nuevo Producto</a>
+</div>
+
+<form method="GET" class="search-form">
+    <input type="text" name="search" placeholder="Buscar producto..." value="{{ search }}">
+    <select name="categoria">
+        <option value="">Todas las categorías</option>
+        {% for c in categorias %}
+        <option value="{{ c }}" {% if c == categoria_actual %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" class="btn">Filtrar</button>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Valor Total</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in productos %}
+        <tr class="{% if p.cantidad < 10 %}row-warning{% endif %}">
+            <td>{{ p.id }}</td>
+            <td>{{ p.nombre }}</td>
+            <td>{{ p.categoria }}</td>
+            <td>{{ p.cantidad }}</td>
+            <td>${{ "%.2f"|format(p.precio) }}</td>
+            <td>${{ "%.2f"|format(p.cantidad * p.precio) }}</td>
+            <td class="actions">
+                <a href="/movimientos/nuevo?producto_id={{ p.id }}" class="btn-sm">Movimiento</a>
+                <a href="/productos/{{ p.id }}/editar" class="btn-sm btn-edit">Editar</a>
+                <form method="POST" action="/productos/{{ p.id }}/eliminar" style="display:inline">
+                    <button type="submit" class="btn-sm btn-danger" onclick="return confirm('¿Eliminar {{ p.nombre }}?')">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7">No hay productos registrados</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
